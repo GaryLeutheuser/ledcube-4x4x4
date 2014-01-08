@@ -30,7 +30,7 @@
 #include <avr/interrupt.h>
 #include <util/atomic.h>
 
-#define F_CPU 8000000
+#define F_CPU 20000000
 
 //SPI functions
 void spi_init(void);

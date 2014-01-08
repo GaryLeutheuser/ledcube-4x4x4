@@ -90,8 +90,9 @@ void pwm_fast(void)
 	//Fast PWM, TOP = OCRA, toggle OC0A on compare match
 	TCCR0A = _BV(WGM00) | _BV(WGM01) | _BV(COM0A0);
 	TCCR0B = _BV(WGM02) | _BV(CS00);
-	//50% duty cycle @ 245 kHz = 60Hz Grayscale Cycles
-	OCR0A = 16;
+	//50% duty cycle @ 10MHz = 1.2kHz Grayscale Cycles See wiki page on
+	//refresh rate for justification of such a high refresh rate.
+	OCR0A = 2;
 }
 
 //NOTE: PD6 must be shorted to PD5 (GS PWM to T1)

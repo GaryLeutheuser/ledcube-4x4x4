@@ -17,6 +17,7 @@
 	ATmega328p:
 		SPI
 		16-bit timer/counter
+		8-bit timer/counter
 */
 
 #ifndef _TLC5940_H_

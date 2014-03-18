@@ -2,54 +2,81 @@
 /*
 	-Make it smart enough to figure out how long the pattern should be (may
 	or may not be feasible...)
-	
-	-Gross use of magic numbers, change to #defines, etc.
 
 	-Maybe some higher level functionality would be good. I.E. line
 	drawing, etc...
-
-	-Consider removing debug functions from led_write (seems to be working
-	just fine)
-
-	-Can't keep using the name pattern for the array. To use in code,
-	arrays must have unique names
 */
 
 
 #include <stdio.h>
 #include <inttypes.h>
 
-#define T_GS 		17 //period of grayscale cycle in ms
+#define T_GS 		1 //period of grayscale cycle in ms
 #define TIME		32  //length of pattern in grayscale cycles
 #define NUM_TLC		2  //number of TLCs chained together
 
+//Function prototypes
 void led_write(uint8_t led, int brightness, int time);
 int delay_cycles(int t);
 void export_results(void);
 
-uint8_t pattern[TIME][24*NUM_TLC];
-
+//Function globals
 int time_ref = 0; 
 
+//Array for the pattern
+uint8_t pattern[TIME][24*NUM_TLC];
+
+//File-related
 FILE *ofp;
+char filename[32];
 
 int main(void)
 {
-	//Insert work here...
-	for (int i = 0; i < 16; ++i) {
-		led_write(i, 4095, 33);
-		led_write(31-i, 4095, 33);
-		time_ref += delay_cycles(33);
-	}
-	for (int i = 15; i >= 0; --i) {
-		led_write(i, 4095, 33);
-		led_write(31-i, 4095, 33);
-		time_ref += delay_cycles(33);
-	}
+	int choice;
 
-	export_results();
+	printf("Welcome to LED Cube pattern generator.\n");
+	
+	//Menu
+	while(1) {
+		printf("Main menu. Please make a selection:\n");
+		printf("\t1. Create a new pattern.\n");
+		printf("\t2. Edit an existing pattern.\n");
+		printf("\t3. Flash pattern.\n");
+		printf("\t4. Exit.\n");
 
-	return 0;
+		scanf("%d", &choice);
+		
+		if(choice == 1) {
+			//Choose a filename
+			printf("Filename: ");
+			scanf("%s", &filename);
+
+			//Present blank pattern
+
+		}
+
+		if(choice == 2) {
+			//Prompt for and open file
+			printf("Filename: ");
+			scanf("%s", &filename);
+			fopen = (filename, "r+");
+
+			//Editing menu
+		}
+
+		if(choice == 3) {
+			//Flashing code...
+		}
+
+		if(choice == 4) {
+			printf("Goodbye.\n");
+			return 0;
+		}
+
+		else {
+			printf("Please enter a valid choice.\n");
+		}
+	}
 }
 
 //Most fundamental tool for building patterns is ability to write individual
@@ -86,10 +113,11 @@ int delay_cycles(int t)
 	return(t/T_GS);
 }
 
+//I am dangerously close to scrapping this, it's a monstrosity, and so wrong
 void export_results(void)
 {
 	//Export the results
-	ofp = fopen("patterns.h", "w");
+	ofp = fopen(filename, "w");
 	fprintf(ofp, "uint8_t pattern[32][48] = {\n\t\t\t  ");
 
 	for (int t = 1; t < TIME; ++t) {

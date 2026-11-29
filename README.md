@@ -2,6 +2,8 @@
 
 A 64-LED cube built in 2014 around an ATmega328P (20 MHz), with bare-metal C drivers for the LED drivers and an SPI EEPROM, a switching power supply, and a PC-side pattern tool. Originally hosted on Google Code; recovered from the Google Code Archive in 2026.
 
+> **Note:** This code is from the 2014 ATmega328P version of the cube. The final design was different: it ran on an MSP430 on the custom PCB in `pcb/gerbers/`, and it didn't use the EEPROM. Patterns were compiled into the firmware instead.
+
 Videos: [prototype on an Arduino Uno](https://youtu.be/NEp89Av87Tg) · [LED driver test](https://youtu.be/1q4PZGS5so8)
 
 ## What's here
